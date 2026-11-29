@@ -1,4 +1,4 @@
-# SimPy Lab Studio
+# SimPy Lab Studio · SimPy 制造仿真桌面工作台
 
 当前仓库为 [R-0xy/SimPy-Kpi-Lab](https://github.com/R-0xy/SimPy-Kpi-Lab)，开发与推送统一使用 `main`。当前代码包含[可靠性更新](docs/reliability-update.md)、[密钥回填与 DeepSeek 配置](docs/model-settings-update.md)，以及[九项高优先级更新](docs/productivity-update.md)：持久草稿、表格导入、参数提示、瓶颈与统计诊断、批量实验、连接测试、实验管理和备份恢复。
 
