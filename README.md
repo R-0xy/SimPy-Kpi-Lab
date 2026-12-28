@@ -1,10 +1,28 @@
 # SimPy Lab Studio · SimPy 制造仿真桌面工作台
 
-当前仓库为 [R-0xy/SimPy-Kpi-Lab](https://github.com/R-0xy/SimPy-Kpi-Lab)，开发与推送统一使用 `main`。当前代码包含[可靠性更新](docs/reliability-update.md)、[密钥回填与 DeepSeek 配置](docs/model-settings-update.md)，以及[九项高优先级更新](docs/productivity-update.md)：持久草稿、表格导入、参数提示、瓶颈与统计诊断、批量实验、连接测试、实验管理和备份恢复。
+[![Latest Release](https://img.shields.io/badge/Latest-Release-236b50)](https://github.com/R-0xy/SimPy-Kpi-Lab/releases/latest) ![Python](https://img.shields.io/badge/Language-Python-28629a) [![MIT License](https://img.shields.io/badge/License-MIT-555555)](LICENSE)
+
+## Quick Start · 快速开始
+
+[Source archives · 下载源码](https://github.com/R-0xy/SimPy-Kpi-Lab/releases/latest)
+
+Model a production line in SimPy, then compare throughput, work in progress and energy use over repeated runs. Windows 10/11 x64, Python 3.11+ and Edge WebView2 are required for the desktop workflow.
+
+在 Windows 10/11 x64 上准备 Python 3.11+ 和 Edge WebView2，在仓库根目录打开 PowerShell。先运行串联生产线预览，再用重复实验对比产出率、在制品与单位能耗。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[desktop]"
+.\.venv\Scripts\python.exe desktop_entry.py --data-dir outputs/workspace-desktop
+```
+
+> `v1.0.0` is this repository’s source snapshot. The desktop application is based on **1.2.0**. 此标签仅发布源码，桌面应用沿用 **1.2.0** 基线，不含新版安装包。
+
+---
+
+当前代码包含[可靠性更新](docs/reliability-update.md)、[密钥回填与 DeepSeek 配置](docs/model-settings-update.md)，以及[九项高优先级更新](docs/productivity-update.md)：持久草稿、表格导入、参数提示、瓶颈与统计诊断、批量实验、连接测试、实验管理和备份恢复。
 
 [下载当前源码 ZIP](source-packages/SimPy-Lab-Studio-test-source.zip?raw=true) · [源码包说明与校验](source-packages/README.md) · [历史 v1.2.0 发布说明](docs/releases/v1.2.0.md)
-
-> 版本基线仍为 **v1.2.0**，界面标识为“开发更新”。当前功能尚未发布新的正式安装包，历史正式包不包含后续更新。本机测试 EXE 位于 `F:\Simpy\SimPy Lab Studio 测试版\SimPy Lab Studio.exe`。
 
 本版新增 **图形建模**（拖放设备与容器、端口连线、参数编辑、撤销/重做）、**运行助手对话工具**（搜索、复制、导出及表格/代码/公式离线显示）、**可选的本机密钥加密保存**，以及**历史方案完整评估详情**。对应改进名单第 1、4、6 项，保留原有仿真、AI 调整和评估功能。见 [v1.2.0 发布说明](docs/releases/v1.2.0.md)、[图形建模说明](docs/visual-model-editor.md)、[对话工具](docs/conversation-tools.md) 与 [密钥保存](docs/credential-storage.md)。
 
@@ -16,9 +34,9 @@
 
 ## 下载与启动
 
-当前开发更新可使用本机测试 EXE，或按下方步骤从当前源码运行和构建。[原仓库的 v1.2.0 Release](https://github.com/Sylphiette666/SimPy-Lab-Studio/releases/tag/v1.2.0) 是历史安装包入口，保留用于回溯旧版本。历史安装程序会检测 WebView2，缺失时使用微软官方程序联网安装；电脑已有 WebView2 时可以离线安装。
+当前开发更新请按下方步骤从当前源码运行和构建。[原仓库的 v1.2.0 Release](https://github.com/Sylphiette666/SimPy-Lab-Studio/releases/tag/v1.2.0) 是历史安装包入口，保留用于回溯旧版本。历史安装程序会检测 WebView2，缺失时使用微软官方程序联网安装；电脑已有 WebView2 时可以离线安装。
 
-已安装旧版的用户，先退出软件再运行新版安装程序，可覆盖更新并保留实验数据。第一版安装程序和便携包仍可从 v1.0.0 发布记录下载。版本变化见 [v1.2.0 发布说明](docs/releases/v1.2.0.md)。
+已安装旧版的用户，先退出软件再运行新版安装程序，可覆盖更新并保留实验数据。版本变化见 [v1.2.0 发布说明](docs/releases/v1.2.0.md)。
 
 安装完成后可从桌面或开始菜单启动，在 Windows“已安装的应用”中卸载。卸载保留实验数据。详见 [安装和分享说明](docs/installer.md)。
 
@@ -58,8 +76,6 @@ API 密钥默认仅本次运行使用。v1.2.0 起在“模型接入”提供可
 
 模型和评估窗口均支持点击窗口外关闭，也保留关闭按钮和 Esc。窗口内点击、滚动及从内部拖动到外部不会触发关闭；关闭评估窗口不影响正在计算的任务。
 
-本机保留第一版及一个持续覆盖更新的工作版本，不按功能另建目录或分支；后续迭代直接更新本仓库 `main`。只有另行发布带版本号的 Release 才代表新的正式发行。用户实验及模型连接列表会保留，Git 历史可追溯各次修改。
-
 软件“帮助”菜单内也有使用说明、软件信息和组件许可。完整说明见 [桌面版使用说明](docs/desktop.md) 与 [模型和仿真说明](docs/studio.md)。
 
 ## 数据与边界
@@ -73,7 +89,6 @@ API 密钥默认仅本次运行使用。v1.2.0 起在“模型接入”提供可
 需要 Windows、Python 3.11+（发行版使用 Python 3.13 x64）。
 
 ```powershell
-git switch main
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -e ".[desktop,desktop-build,dev]"
 .venv\Scripts\python.exe desktop_entry.py --data-dir outputs/workspace-desktop
@@ -88,7 +103,7 @@ python -m venv .venv
 .venv\Scripts\python.exe -m pytest
 ```
 
-浏览器开发模式仍可使用 `python -m simlab.cli studio --open-browser`。桌面壳使用 [pywebview](https://pywebview.flowrl.com/guide/freezing)，单文件构建使用 [PyInstaller](https://pyinstaller.org/en/stable/usage.html)。构建会收集组件许可并嵌入软件，产物不包含用户实验或真实 API 密钥。
+浏览器开发模式仍可使用 `python -m simlab.cli studio --open-browser`。桌面壳使用 [pywebview](https://github.com/r0x0r/pywebview)，单文件构建使用 [PyInstaller](https://pyinstaller.org/en/stable/usage.html)。构建会收集组件许可并嵌入软件，产物不包含用户实验或真实 API 密钥。
 
 改版的浏览器交互验证使用 `tools/check_workspace_browser.cjs`，覆盖布局、播放与暂停、发送时调整、完整评估、导出及原功能入口；测试服务注入固定 AI 响应，不调用付费 API。启动方法见 [改版验证说明](docs/workspace-redesign.md#开发运行与验证)。
 
